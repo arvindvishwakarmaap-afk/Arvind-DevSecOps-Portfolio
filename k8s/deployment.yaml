@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: arvind-portfolio
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: arvind-portfolio
+  template:
+    metadata:
+      labels:
+        app: arvind-portfolio
+    spec:
+      containers:
+        - name: portfolio
+          image: arvinddevsecopsacr2026.azurecr.io/arvind-portfolio:cf0b1559886515fbf781f311c95a97eb2a6e2b20
+          ports:
+            - containerPort: 80
