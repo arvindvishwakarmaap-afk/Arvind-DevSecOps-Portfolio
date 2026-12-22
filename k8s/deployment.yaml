@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: portfolio
-          image: arvinddevsecopsacr2026.azurecr.io/arvind-portfolio:d94f03193e84bffef2aefb6df3c5c504142d7e24
+          image: arvinddevsecopsacr2026.azurecr.io/arvind-portfolio:a8f016f6460baf5c02c4c301ea93906f7f4baa48
           ports:
             - containerPort: 80
 
