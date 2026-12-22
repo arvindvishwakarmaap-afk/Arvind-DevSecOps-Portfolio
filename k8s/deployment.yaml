@@ -1,3 +1,4 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,6 +15,28 @@ spec:
     spec:
       containers:
         - name: portfolio
-          image: arvinddevsecopsacr2026.azurecr.io/arvind-portfolio:cf0b1559886515fbf781f311c95a97eb2a6e2b20
+          image: arvinddevsecopsacr2026.azurecr.io/arvind-portfolio:d94f03193e84bffef2aefb6df3c5c504142d7e24
           ports:
             - containerPort: 80
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
